@@ -1,5 +1,7 @@
 import streamlit as st
 from pathlib import Path
+
+
 def about():
     col1, col2 = st.columns([1.1, 2], gap="large")
 
@@ -14,21 +16,32 @@ def about():
 
     with col2:
         st.title("Nguyễn Hoàng Duy")
-        st.write("#### *Architecting Automated Data Pipelines & AI-Driven Intelligence*")
+        st.write("#### *Building LLM Automation That Runs in Real Operations*")
         st.divider()
 
-        # Section: Education
-        st.markdown("##### 🎓 Academic Excellence")
-        st.markdown("**Bachelor of IT in Artificial Intelligence** | FPT University")
-        st.caption("Graduated with High Distinction • Focus on Deep Learning & Predictive Analytics")
+        # Section: Current roles
+        st.markdown("##### 💼 Currently")
+        st.markdown(
+            "**IT Support Specialist & Automation Lead** | SCSC Terminal (Saigon Cargo Service Corporation) "
+            "• 05/2024 - Present"
+        )
+        st.caption(
+            "Building LLM pipelines for air-cargo documents (AWB extraction, build-up plan to manifest & FFM) "
+            "on top of day-to-day system administration."
+        )
+        st.markdown("**Competitive Programming Instructor** | FUNiX • 05/2025 - Present")
 
-        # THAY THẾ TECH STACK THÀNH AI BUSINESS FOCUS
+        # Section: Education
+        st.markdown("##### 🎓 Education")
+        st.markdown("**Bachelor of Science in Artificial Intelligence** | FPT University (2021 - 2024)")
+        st.caption("GPA 3.3/4.0 • Focus: Deep Learning, Computer Vision & Data Science")
+
         st.markdown("##### 🚀 AI Business Focus")
         st.markdown("""
         <style>
             .focus-tag {
                 display: inline-block;
-                background-color: #eff6ff; /* Màu xanh nhẹ doanh nghiệp */
+                background-color: #eff6ff;
                 border-radius: 6px;
                 padding: 4px 12px;
                 margin: 3px;
@@ -42,8 +55,8 @@ def about():
         </style>
         <div>
             <span class="focus-tag">Cost Efficiency via Automation</span>
+            <span class="focus-tag">Business Continuity Fallbacks</span>
             <span class="focus-tag">Competitive Market Intelligence</span>
-            <span class="focus-tag">Scalable Data Pipelines</span>
             <span class="focus-tag">LLM-Powered Decision Support</span>
             <span class="focus-tag">Actionable BI Insights</span>
         </div>
@@ -51,56 +64,50 @@ def about():
 
         st.write("")
 
-        # Section: Core Competencies (Giữ nguyên cấu trúc đã tối ưu cho Automation)
         st.markdown("##### 🧠 Core Competencies")
         c1, c2, c3 = st.columns(3)
 
         with c1:
             st.info("""
-            **Scraping & Automation**
-            - **End-to-End Crawling:** Automated data harvesting.
-            - **Market Intelligence:** Tracking trends & competitors.
-            - **n8n Workflows:** Dynamic business logic.
+            **Document AI & Automation**
+            - **Handwriting Extraction:** Local LLMs (Gemma4) on cargo paperwork.
+            - **Message Generation:** Manifests & FFM from extracted data.
+            - **Workflow Automation:** Scraping, APIs, n8n.
             """)
 
         with c2:
             st.success("""
             **AI & LLM Solutions**
             - **Agentic Workflows:** Multi-step AI agents.
-            - **RAG Architect:** Smart document processing.
-            - **Precision Extraction:** Data from unstructured sources.
+            - **Tool-Calling:** Validated JSON outputs into core systems.
+            - **Cost Control:** Context & token optimization.
             """)
 
         with c3:
             st.warning("""
-            **Business Intelligence**
-            - **Data Pipelines:** Clean & ready-to-use data.
-            - **Strategic Analytics:** Predictive modeling.
-            - **Real-time BI:** Streamlit & Power BI dashboards.
+            **Data & Optimization**
+            - **Forecasting:** Time-series for workforce planning.
+            - **Optimization:** Simulated annealing, combinatorial search.
+            - **BI:** Streamlit & Power BI dashboards.
             """)
 
         st.write("---")
 
         try:
-            current_dir = Path(__file__).parent if "__file__" in locals() else Path.cwd()
 
-            # THÊM .pdf VÀO ĐÂY
-            pdf_path = current_dir / "assets" / "CV_NguyenHoangDuy.pdf"
+            BASE_DIR = Path(__file__).resolve().parent.parent  # -> Porfolio/
+            pdf_path = BASE_DIR / "assets" / "CV_NguyenHoangDuy.pdf"
 
             if pdf_path.exists():
-                with open(pdf_path, "rb") as pdf_file:
-                    pdf_data = pdf_file.read()
-
                 st.download_button(
                     label="📥 DOWNLOAD MY CV",
-                    data=pdf_data,
-                    file_name="CV_NguyenHoangDuy.pdf",  # Nên có đuôi để máy người dùng hiểu là file PDF
+                    data=pdf_path.read_bytes(),
+                    file_name="CV_NguyenHoangDuy.pdf",
                     mime="application/pdf",
                     use_container_width=True,
                 )
             else:
-                # Nếu vẫn báo lỗi, dòng này sẽ in ra đường dẫn tuyệt đối để bạn check lại
-                st.error(f"File không tìm thấy tại: {pdf_path.absolute()}")
+                st.error(f"File không tìm thấy tại: {pdf_path}")
 
         except Exception as e:
             st.error(f"Đã xảy ra lỗi: {e}")

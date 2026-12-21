@@ -1,5 +1,47 @@
-import streamlit as st
 import base64
+
+import streamlit as st
+import streamlit.components.v1 as components
+
+
+CERT_GROUPS = {
+    "🤖 AI & Machine Learning": ["assets//cousera//Deep_Learning.pdf", "assets//cousera//Natural_Language_Processing.pdf",
+                                "assets//cousera//IBM_Introduction_To_Machine_Learning.pdf", "assets//cousera//IBM_Applied_AI.pdf",
+                                "assets//cousera//IBM_AI_Developer.pdf"],
+    "📊 Data Science & Big Data": ["assets//cousera//IBM_Data_Science.pdf", "assets//cousera//Applied_Data_Science.pdf",
+                                  "assets//cousera//Big_Data.pdf"],
+    "💻 Software Development": ["assets//cousera//IBM_Full_Stack_Software_Developer.pdf",
+                               "assets//cousera//Software_Development_Lifecycle.pdf"],
+    "📚 Academic & Management": ["assets//cousera//Academic_English_Writing.pdf",
+                                "assets//cousera//Project_Management.pdf"]
+}
+
+# Danh sách giải thưởng dựa trên dữ liệu thật của bạn
+AWARDS_DATA = [
+    {"title": "First Prize - 'Apps4Vsmart' Competition", "org": "VinUniversity",
+     "file": "assets/award/Vin UIN-2020-Giai nhat.pdf", "year": "2020"},
+
+    {"title": "First Prize - Robocon South Vietnam", "org": "Robocon South of Vietnam",
+     "file": "assets/award/Giai Nhat-ROBOTOCONS-2020.pdf", "year": "2020"},
+
+    {"title": "City Merit - Excellent Student", "org": "HCMC Dept. of Education",
+     "file": "assets/award/Giay chung nhan Hoc sinh Gioi Giai Cap Thanh Pho.pdf", "year": "2020-2021"},
+
+    {"title": "Second Prize - City Science & Tech", "org": "HCMC Dept. of Education",
+     "file": "assets/award/11CL-NCKH-Giai nhì- TPHCM.pdf", "year": "2020"},
+
+    {"title": "First Prize - Scientific Research 2020-2021", "org": "School Level",
+     "file": "assets/award/12CL-NCKH2020-Giai nhat-Truong.pdf", "year": "2020-2021"},
+
+    {"title": "First Prize - Scientific Research 2019-2020", "org": "School Level",
+     "file": "assets/award/11CL-NCKH2019-Giai nhat-Truong.pdf", "year": "2019-2020"},
+
+    {"title": "5th HCMC April Olympic Participant", "org": "Ho Chi Minh City",
+     "file": "assets/award/Olimpic thang 4-2018.pdf", "year": "2018-2019"},
+
+    {"title": "FPT Research Festival Participant", "org": "FPT University",
+     "file": "assets/award/FPT_RESFES.pdf", "year": "2022"},
+]
 
 
 def show_pdf(file_path):
@@ -85,7 +127,7 @@ def show_pdf(file_path):
             }});
         </script>
         """
-        st.components.v1.html(pdf_viewer_html, height=920)
+        components.html(pdf_viewer_html, height=920)
 
     except FileNotFoundError:
         st.error(f"⚠️ Không tìm thấy file tại: {file_path}")
@@ -108,8 +150,8 @@ def certificate():
     # --- PHẦN METRICS (Tạo điểm nhấn ngay từ đầu) ---
     col_m1, col_m2, col_m3 = st.columns(3)
     col_m1.metric("Formal Education", "Bachelor's", "AI Specialization")
-    col_m2.metric("Certifications", "12+", "Professional")
-    col_m3.metric("Key Awards", "08", "Top Honors")
+    col_m2.metric("Certifications", str(sum(len(v) for v in CERT_GROUPS.values())), "Professional")
+    col_m3.metric("Key Awards", f"{len(AWARDS_DATA):02d}", "Top Honors")
     st.write("---")
 
     tab1, tab2, tab3 = st.tabs([
@@ -127,7 +169,8 @@ def certificate():
                     <h4>Bachelor of Science</h4>
                     <p><b>Major:</b> Artificial Intelligence</p>
                     <p><b>Institution:</b> FPT University</p>
-                    <p><b>Period:</b> 2022 - 2024</p>
+                    <p><b>Period:</b> 2021 - 2024</p>
+                    <p><b>GPA:</b> 3.3 / 4.0</p>
                 </div>
             """, unsafe_allow_html=True)
         with c2:
@@ -139,21 +182,10 @@ def certificate():
         # Chia cột để chọn loại chứng chỉ
         cat_col, view_col = st.columns([1, 2])
 
-        cert_groups = {
-            "🤖 AI & Machine Learning": ["assets//cousera//Deep_Learning.pdf", "assets//cousera//Natural_Language_Processing.pdf",
-                                        "assets//cousera//IBM_Introduction_To_Machine_Learning.pdf", "assets//cousera//IBM_Applied_AI.pdf",
-                                        "assets//cousera//IBM_AI_Developer.pdf"],
-            "📊 Data Science & Big Data": ["assets//cousera//IBM_Data_Science.pdf", "assets//cousera//Applied_Data_Science.pdf",
-                                          "assets//cousera//Big_Data.pdf"],
-            "💻 Software Development": ["assets//cousera//IBM_Full_Stack_Software_Developer.pdf",
-                                       "assets//cousera//Software_Development_Lifecycle.pdf"],
-            "📚 Academic & Management": ["assets//cousera//Academic_English_Writing.pdf",
-                                        "assets//cousera//Project_Management.pdf"]
-        }
 
         with cat_col:
-            category = st.radio("Choose Category", list(cert_groups.keys()))
-            files = cert_groups[category]
+            category = st.radio("Choose Category", list(CERT_GROUPS.keys()))
+            files = CERT_GROUPS[category]
             display_names = {f: f.replace("assets//cousera//", "").replace(".pdf", "").replace("_", " ") for f in files}
             selected_path = st.selectbox("Select Certificate", options=files, format_func=lambda x: display_names[x])
 
@@ -162,42 +194,16 @@ def certificate():
 
     # --- TAB 3: AWARDS & ACHIEVEMENTS ---
     with tab3:
-        # Danh sách giải thưởng dựa trên dữ liệu thật của bạn
-        awards_data = [
-            {"title": "First Prize - 'Apps4Vsmart' Competition", "org": "VinUniversity",
-             "file": "assets/award/Vin UIN-2020-Giai nhat.pdf", "year": "2020"},
-
-            {"title": "First Prize - Robocon South Vietnam", "org": "Robocon South of Vietnam",
-             "file": "assets/award/Giai Nhat-ROBOTOCONS-2020.pdf", "year": "2020-2021"},
-
-            {"title": "City Merit - Excellent Student", "org": "HCMC Dept. of Education",
-             "file": "assets/award/Giay chung nhan Hoc sinh Gioi Giai Cap Thanh Pho.pdf", "year": "2020-2021"},
-
-            {"title": "Second Prize - City Science & Tech", "org": "HCMC Dept. of Education",
-             "file": "assets/award/11CL-NCKH-Giai nhì- TPHCM.pdf", "year": "2020"},
-
-            {"title": "First Prize - Scientific Research 2020-2021", "org": "School Level",
-             "file": "assets/award/12CL-NCKH2020-Giai nhat-Truong.pdf", "year": "2020-2021"},
-
-            {"title": "First Prize - Scientific Research 2019-2020", "org": "School Level",
-             "file": "assets/award/11CL-NCKH2019-Giai nhat-Truong.pdf", "year": "2019-2020"},
-
-            {"title": "April Olympic Competition Participant", "org": "South of Vietnam",
-             "file": "assets/award/Olimpic thang 4-2018.pdf", "year": "2018-2019"},
-
-            {"title": "FPT Research Festival Participant", "org": "FPT University",
-             "file": "assets/award/FPT_RESFES.pdf", "year": "2022"},
-        ]
 
         st.info("💡 Select an achievement from the sidebar or the dropdown to view proof.")
 
         # Sử dụng selectbox với mô tả chi tiết
         selected_award_title = st.selectbox(
             "View Achievement Evidence:",
-            options=[a["title"] for a in awards_data]
+            options=[a["title"] for a in AWARDS_DATA]
         )
 
-        selected_award = next(a for a in awards_data if a["title"] == selected_award_title)
+        selected_award = next(a for a in AWARDS_DATA if a["title"] == selected_award_title)
 
         # Hiển thị thông tin tóm tắt bằng card trước khi hiện PDF
         st.markdown(f"""

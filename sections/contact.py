@@ -88,7 +88,7 @@ def contact():
             <div class="contact-card">
                 <div class="contact-icon">💼</div>
                 <div class="contact-label">LinkedIn</div>
-                <a class="contact-link" href="https://www.linkedin.com/in/duy-nguyen-497298343/" target="_blank">DUYNGUYEN-LINKEDIN</a>
+                <a class="contact-link" href="https://www.linkedin.com/in/duy-nguyen-497298343/" target="_blank" rel="noopener">Duy Nguyen</a>
             </div>
         """, unsafe_allow_html=True)
 
@@ -97,7 +97,7 @@ def contact():
             <div class="contact-card">
                 <div class="contact-icon">📞</div>
                 <div class="contact-label">Phone Number</div>
-                <a class="contact-link" href="tel:0923132208">0923.132.208</a>
+                <a class="contact-link" href="tel:+84923132208">(+84) 923 132 208</a>
             </div>
         """, unsafe_allow_html=True)
 

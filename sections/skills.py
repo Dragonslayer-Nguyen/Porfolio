@@ -62,10 +62,30 @@ def skills():
             </div>
         """, unsafe_allow_html=True)
 
+        # Nhóm 5: IT Systems (kinh nghiệm vận hành tại SCSC & Neyu)
+        st.markdown("""
+            <div class="skill-category-card">
+                <div class="category-title">🖥️ IT Systems & Operations</div>
+                <span class="skill-tag">Windows / Linux Administration</span>
+                <span class="skill-tag">Server & Network Maintenance</span>
+                <span class="skill-tag">L1/L2 Technical Support</span>
+                <span class="skill-tag">Access Provisioning</span>
+                <span class="skill-tag">SQL via Jenkins</span>
+                <span class="skill-tag">Remote Troubleshooting</span>
+            </div>
+        """, unsafe_allow_html=True)
+
         # Nhóm 2: AI & Computer Vision
         st.markdown("""
             <div class="skill-category-card">
                 <div class="category-title">🤖 AI & LLM Integration</div>
+                <span class="skill-tag">Gemini API</span>
+                <span class="skill-tag">Gemma4 (Local via Ollama)</span>
+                <span class="skill-tag">Agentic Workflows</span>
+                <span class="skill-tag">JSON Tool-Calling</span>
+                <span class="skill-tag">Prompt Engineering</span>
+                <span class="skill-tag">Token / Context Optimization</span>
+                <span class="skill-tag">Document AI (OCR / IDP)</span>
                 <span class="skill-tag">LangChain</span>
                 <span class="skill-tag">OpenCV</span>
                 <span class="skill-tag">MediaPipe</span>
@@ -81,12 +101,15 @@ def skills():
         # Nhóm 3: Data Engineering & BI
         st.markdown("""
             <div class="skill-category-card">
-                <div class="category-title">📊 Data & Business Intelligence</div>
+                <div class="category-title">📊 Data, BI & Optimization</div>
                 <span class="skill-tag">Power BI (DAX)</span>
                 <span class="skill-tag">Power Query</span>
                 <span class="skill-tag">Pandas/NumPy</span>
                 <span class="skill-tag">Matplotlib/Seaborn</span>
                 <span class="skill-tag">ETL Processes</span>
+                <span class="skill-tag">Time-Series Forecasting</span>
+                <span class="skill-tag">Simulated Annealing</span>
+                <span class="skill-tag">Combinatorial Optimization</span>
             </div>
         """, unsafe_allow_html=True)
 
